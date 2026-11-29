@@ -15,10 +15,17 @@
 #include <stdio.h>
 
 int main(void) {
-    int age = 25;
+    int age = 25; // variable declaration
+    
     printf("value: %d\n", age);
-    printf("address: %p\n", (void *)&age);
-    printf("size: %zu bytes\n", sizeof(age));
+    
+    printf("address: %p\n", &age); // variables address
+    
+    printf("size: %zu bytes\n", sizeof(age)); // size of age
+    
+    printf("Size of address of age: %zu bytes\n", sizeof(&age)); //size of address of age
+    
+    printf("is size of age same as size of address of age? %d\n", sizeof(age) == sizeof(&age)); // different sizes follow up later in pointer topics, prints 0
     return 0;
 }
 ```
@@ -41,6 +48,9 @@ int main(void) {
     int a;         // local, garbage value
     int b = 3;     // local, initialized
     printf("%d %d %d %d\n", x, y, z, b);
+    
+    // local scope and non-static
+    printf("a = %d \n",a); // not auto-initialized to 0 -> undefined behviour
     return 0;
 }
 ```
@@ -100,6 +110,7 @@ int main(void) {
     printf("long long : %zu\n", sizeof(long long));
     printf("float     : %zu\n", sizeof(float));
     printf("double    : %zu\n", sizeof(double));
+    printf("long double: %zu\n", sizeof(long double));
     return 0;
 }
 ```
@@ -118,6 +129,7 @@ int main(void) {
 
 ```c
 #include <stdio.h>
+#include <stdint.h>
 
 int main(void) {
     signed char   s = -1;
@@ -126,6 +138,13 @@ int main(void) {
 
     u = u + 1;                 // wraps around
     printf("wrap: %u\n", u);   // 0
+    
+    uint8_t v= 255;
+    printf("no wrap: %d\n", v+1); // integeral format specified overrides wrapping
+    
+    v+=1;
+    printf("wrapped v: %u\n",v); // wraps around to v=0
+    
     return 0;
 }
 ```
@@ -400,6 +419,13 @@ int main(void) {
     int i = 5;
     float f = 2.0f;
     printf("%.2f\n", i / f);       // 2.50
+    float a = 7.9f;
+	float b = -7.9f;
+
+	int x = (int)a;
+	int y = (int)b;
+
+	printf("%d %d\n", x, y);
 
     printf("%d\n", 5 / 2);         // 2 (int division)
     printf("%.2f\n", 5 / 2.0);     // 2.50
@@ -436,7 +462,8 @@ int main(void) {
 int main(void) {
     int a = -1;
     unsigned int b = 1;
-
+	
+	 
     if (a < b)
         printf("a < b\n");
     else
@@ -469,6 +496,7 @@ int main(void) {
     unsigned int x = UINT_MAX;
     x++;
     printf("%u\n", x);            // 0
+    
     return 0;
 }
 ```

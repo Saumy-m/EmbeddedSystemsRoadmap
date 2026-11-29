@@ -16,14 +16,27 @@
 #include <stdio.h>
 
 int main(void) {
-    int x = 10;
-    int *p = &x;
+    int x = 10; // variable in memory 
+    int *p = &x; // pointer is a the address of the variable in memory
 
-    printf("x      = %d\n", x);
-    printf("&x     = %p\n", (void *)&x);
+    printf("x      = %d\n", x); // returnms the value of x
+    printf("&x     = %p\n", (void *)&x); // returns the address in memory where 10 in stored as alias/variable named x
+    // what would happen if I printed p alone
+    printf("p alone: %d %p %u",p,p,p);
+    
     printf("p      = %p\n", (void *)p);     // same as &x
     printf("*p     = %d\n", *p);            // 10
     printf("&p     = %p\n", (void *)&p);    // pointer has its own address
+    
+	int arr[5] = {0};
+	int *q = arr;
+
+	printf("arr:    %p\n", (void *)arr);
+	printf("&arr:   %p\n", (void *)&arr);
+	printf("&arr[0]: %p\n", (void *)&arr[0]);
+	printf("q:      %p\n", (void *)q);
+	printf("&q:     %p\n", (void *)&q);
+
     return 0;
 }
 ```

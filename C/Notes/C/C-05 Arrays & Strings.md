@@ -12,6 +12,8 @@
 - Index starts at **0**.
 - Size fixed at compile time.
 - No bounds checking.
+-  In a parameter declaration, an array type parameter and pointer acts as the same, 
+  sizeof a fora[]/*(a+n)/*a = 2 bytes (in my system)
 
 ```c
 #include <stdio.h>
