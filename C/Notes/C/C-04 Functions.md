@@ -128,7 +128,7 @@ int main(void) {
 int sign(int n) {
     if (n > 0) return 1;
     if (n < 0) return -1;
-    return 0;
+	return 0;
 }
 
 int main(void) {
@@ -208,11 +208,18 @@ void point_to_g2(int **pp) {
     *pp = &g2;
 }
 
+void test(int *pp) {
+	pp = &g1;
+	printf("*pp : %d\n",*pp);
+}
+
 int main(void) {
     int *p = &g1;
     printf("%d\n", *p);       // 100
     point_to_g2(&p);
     printf("%d\n", *p);       // 200
+    test(p);
+    printf("%d\n", *p);
     return 0;
 }
 ```
@@ -228,19 +235,29 @@ C returns one value. Options:
 ```c
 #include <stdio.h>
 
-void min_max(const int *a, int n, int *min, int *max) {
+void min_max(const int *a, int n, int *min, int *max, int *plo, int *phi) {
     *min = *max = a[0];
     for (int i = 1; i < n; i++) {
-        if (a[i] < *min) *min = a[i];
-        if (a[i] > *max) *max = a[i];
+        if (a[i] < *min) {
+	        *min = a[i];
+	        *plo = a[i];
+	    }
+        if (a[i] > *max) {
+	        *max = a[i];
+	        *phi = a[i];
+	    }
     }
 }
 
 int main(void) {
     int data[] = {4, 9, -2, 7};
+    int low, high = 5;
     int lo, hi;
-    min_max(data, 4, &lo, &hi);
+    int* plo = &low, *phi = &high;
+    min_max(data, 4, &lo, &hi, plo, phi);
     printf("%d %d\n", lo, hi);       // -2 9
+    printf("%d %d\n", *plo, *phi);
+    printf("%d %d\n", low, high);
     return 0;
 }
 ```
